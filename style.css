@@ -1,0 +1,104 @@
+:root {
+    --primary: #2c3e50;
+    --accent: #c0392b;
+    --bg-color: #fcf8f1; 
+    --grid-size: min(90vw, 500px); 
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 500px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.status {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    font-weight: 600;
+    color: var(--accent);
+    min-height: 1.6em;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0; 
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative; 
+}
+
+.cell {
+    background-color: transparent;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    border-color: #a52a2a; 
+    border-style: solid;
+}
+
+/* Define which borders to draw to form the Tic-Tac-Toe grid */
+/* Only horizontal internal lines */
+.cell:nth-child(-n+3),
+.cell:nth-child(n+7) { border-top: none; border-bottom: none; }
+.cell:nth-child(n+4):nth-child(-n+6) { border-top: 6px solid #a52a2a; border-bottom: 6px solid #a52a2a; }
+
+/* Only vertical internal lines */
+.cell:nth-child(3n+1), 
+.cell:nth-child(3n) { border-left: none; border-right: none; }
+.cell:nth-child(3n+2) { border-left: 6px solid #a52a2a; border-right: 6px solid #a52a2a; }
+
+/* 5. Placing the Marker Images */
+.cell img {
+    /* Make the images scale with the cell size */
+    width: 85%;
+    height: 85%;
+    /* Remove any white backgrounds */
+    mix-blend-mode: multiply; 
+    transition: opacity 0.3s ease-in;
+    opacity: 0; /* Hidden until cell is occupied */
+}
+
+/* Show the marker when the cell is occupied */
+.cell img.occupied {
+    opacity: 1;
+}
+
+#restart-btn {
+    padding: 12px 24px;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(192, 57, 43, 0.3);
+    transition: filter 0.2s;
+}
+
+#restart-btn:hover {
+    filter: brightness(1.1);
+}
